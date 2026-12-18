@@ -6,7 +6,12 @@
     padding: 25px 20px;
     box-sizing: border-box;
     flex-shrink: 0;
-    /* position: fixed; */
+    position: fixed;
+    top: 0;
+    left: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
 }
 
 
