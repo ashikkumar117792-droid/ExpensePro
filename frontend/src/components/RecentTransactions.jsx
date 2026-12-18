@@ -13,12 +13,16 @@ export default function RecentTransactions({
   const [sortOrder, setSortOrder] = useState("newest");
   const [currentPage, setCurrentPage] = useState(1);
   const [dateFilter, setDateFilter] = useState("all");
+  const [startDate, setStartDate] = useState("");
+  const [endDate, setEndDate] = useState("");
 
   const Categories = transactions.map((item)=>{
     return item.category;
   });
   const uniqueCategory = new Set(Categories);
   const categories = Array.from(uniqueCategory);
+
+  console.log(transactions.map((item) => item.date));
 
   // filter/sort transaction
   const filteredTransactions = transactions.filter((item) => {
@@ -29,11 +33,38 @@ export default function RecentTransactions({
     const matchType = filterType === "all" || item.type === filterType;
     const matchCategory = filterCategory === "all" || item.category === filterCategory;
 
+    // Date
     const today = new Date();
-    const currentDay = today.getDay();
     const transactionDate = new Date(item.date);
 
-    const matchDate = dateFilter ==="all" || (transactionDate.getDate() === today.getDate() && transactionDate.getMonth() === today.getMonth() && transactionDate.getFullYear() === today.getFullYear());
+    const currentDay = today.getDay();
+    const diff = currentDay === 0 ? 6 : currentDay - 1;
+
+    // Monday 
+    const startOfWeek = new Date(today);
+    startOfWeek.setDate(today.getDate() - diff);
+
+    // Sunday
+    const endOfWeek = new Date(startOfWeek);
+    endOfWeek.setDate(startOfWeek.getDate() + 6);
+    endOfWeek.setHours(23, 59, 59, 999);
+
+    const matchDate = dateFilter ==="all" || 
+    (
+      dateFilter === "today" && transactionDate.getDate() === today.getDate() && transactionDate.getMonth() === today.getMonth() && transactionDate.getFullYear() === today.getFullYear()
+    ) || 
+    ( 
+      dateFilter === "week" && transactionDate >= startOfWeek && transactionDate <= endOfWeek
+    ) || 
+    (
+      dateFilter === "month" && transactionDate.getMonth() === today.getMonth() && transactionDate.getFullYear() === today.getFullYear()
+    ) || 
+    (
+      dateFilter === "year" && transactionDate.getFullYear() === today.getFullYear()
+    ) || 
+    (
+      dateFilter === "custom" && startDate != "" && endDate != "" && startDate <= endDate && item.date >= startDate && item.date <= endDate
+    );
 
     return matchSearch && matchType && matchCategory && matchDate;
   });
@@ -132,6 +163,18 @@ export default function RecentTransactions({
         <option value="month">This Month</option>
         <option value="year">This Year</option>
       </select>
+      <input type="date" value={startDate} onChange={(e)=> {
+        setStartDate(e.target.value);
+        setDateFilter("custom");
+        setCurrentPage(1);
+        min={startDate}
+      }} />
+      <input type="date" value={endDate} onChange={(e)=> {
+        setEndDate(e.target.value);
+        setDateFilter("custom");
+        setCurrentPage(1);
+        max={endDate}
+      }} />
       <table>
         <thead>
           <tr>
