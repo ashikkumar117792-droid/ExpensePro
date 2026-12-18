@@ -1,0 +1,119 @@
+.recent-transactions {
+    background-color: white;
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+.recent-transactions h3 {
+    color: #142d4e;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+.recent-transactions table{
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+.recent-transactions th,
+.recent-transactions td {
+    padding: 15px;
+    border-bottom: 1px solid #e2e8f0;
+}
+.recent-transactions th {
+    color: #64748b;
+    font-size: 14px;
+}
+.recent-transactions td {
+    color: #142d4e;
+    font-size: 14px;
+}
+.income-type {
+    color: green !important;
+    border-radius: 9px;
+}
+.expense-type {
+    color: red !important;
+    padding: 9px;
+}
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+@media (max-width: 768px) {
+    .recent-transactions {
+        padding: 15px;
+        margin-top: 15px;
+    }
+    .recent-transactions th,
+    .recent-transactions td {
+        padding: 10px;
+        font-size: 12px;
+    }
+}
+
+.recent-transactions input,
+.recent-transactions select{
+    box-sizing: border-box;
+    border: 1px solid #dbe3ef;
+    outline: none;
+    border-radius: 6px;
+    padding: 11px 12px;
+    margin-right: 1rem;
+}
+.recent-transactions input:focus,
+.recent-transactions select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
+}
+
+.recent-transactions button {
+    padding: 5px 10px;
+    border-radius: 5px;
+    outline: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+    border: 1px solid #dbe3ef;
+    background: #2563eb;
+    margin-right: 5px;
+}
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 35px 15px;
+    color: #64748b;
+    text-align: center;
+}
+
+.empty-state p {
+    margin: 0;
+    font-weight: 600;
+}
+
+.empty-state span {
+    font-size: 14px;
+}
+.pagination {
+    display: flex;
+    /* justify-content: flex-end; */
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+.pagination button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    background-color: #2563eb;
+    color: white;
+    cursor: pointer;
+}
+.pagination button:disabled {
+    background-color: #cbd5e1;
+    cursor: not-allowed;
+}

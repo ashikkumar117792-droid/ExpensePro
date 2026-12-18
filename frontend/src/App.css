@@ -1,0 +1,12 @@
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+}
+.main-content {
+    flex: 1;
+    padding: 30px;
+}
+.main-content h1 {
+    font-size: 28px;
+    color: #142d4e;
+}
